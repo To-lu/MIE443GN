@@ -1,0 +1,38 @@
+person_follower_node:
+  ros__parameters:
+    # Wire it to the OAK-D depth
+    depth_topic: /oakd/stereo/image_raw
+    cmd_vel_topic: /person_follower/cmd_vel
+    marker_topic: /person_follower/marker
+    frame_id: oakd_rgb_camera_optical_frame
+
+    # Widen the region we look at (shin + some margin)
+    min_y: 0.0
+    max_y: 0.8
+    min_x: -0.4
+    max_x: 0.4
+
+    # Allow following a bit further away
+    max_z: 2.0
+    goal_z: 1.0
+
+    # Gains
+    z_scale: 1.0
+    x_scale: 5.0
+
+    # Main fix: lower the point threshold
+    # You were getting ~300–1500 points, threshold was 1500 ⇒ often fails.
+    min_points: 200
+
+    max_linear_speed: 0.15  #0.35
+    max_angular_speed: 1.2  #1.2
+    enabled: true
+
+contest3_node:
+  ros__parameters:
+    follow_cmd_topic: /person_follower/cmd_vel
+    cmd_vel_topic: /cmd_vel
+    hazard_topic: /hazard_detection
+    max_run_time_sec: 480.0
+    publish_rate_hz: 10.0
+    hazard_timeout_sec: 1.5

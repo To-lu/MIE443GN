@@ -1,0 +1,7 @@
+audio:
+  ros__parameters:
+    state_topic: /task/state
+    state_map:
+      idle: assets/idle.wav
+      follow: assets/follow.wav
+      done: assets/done.wav
